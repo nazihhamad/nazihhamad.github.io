@@ -256,7 +256,8 @@ main{flex:1;display:flex;flex-direction:column}main>.pg:last-of-type,main>.p-abo
 <dl class="k"><div><dt>Looking for</dt><dd>A co-op in Winter or Summer 2027</dd></div><div><dt>Areas</dt><dd>Mechanical design, automotive and aerospace, and other mechanical engineering roles</dd></div><div><dt>Based in</dt><dd>Ottawa, Ontario</dd></div><div><dt>Studying</dt><dd>Mechanical Engineering, Carleton University</dd></div></dl></div></section>
 <section class="band pg p-privacy" id="privacy"><div class="legal"><h1 class="t">Privacy and credits</h1>
 <h2>Privacy</h2>
-<p>This site has no forms, accounts, ads or visitor tracking, and it doesn’t set any cookies. That’s why you don’t see a cookie banner.</p>
+<p>This site has no forms, accounts or ads, and it doesn’t set any cookies. That’s why you don’t see a cookie banner.</p>
+<p>I count visits with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to see which projects people look at. It gives me totals, such as views per page, the site a visitor came from, country, language, browser and screen size. It can’t tell me who you are, and it doesn’t store your IP address. If your browser sends a Do Not Track or Global Privacy Control signal, your visit isn’t counted.</p>
 <p>It is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security, as its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> explains.</p>
 <p>Links to LinkedIn, GitHub and the Charlatan lead to sites with their own privacy policies. If you message me on LinkedIn, LinkedIn’s policy applies.</p>
 <h2>Using what’s here</h2>
@@ -306,5 +307,15 @@ const set=()=>{deg.textContent=inp.value+'°';inp.setAttribute('aria-valuetext',
 inp.addEventListener('input',()=>{cancelAnimationFrame(run);set()});let run=0;
 document.querySelector('.tilt').hidden=false;set();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&V()==='home'){const t0=performance.now();const f=n=>{const t=Math.min(1,(n-t0)/1100);draw(7*(1-(1-t)**3));if(t<1)run=requestAnimationFrame(f)};run=requestAnimationFrame(f)}
-}</script>
+}
+/* Cookie-free visit counter, explained on the privacy page. Open the site once with #skip-me to stop counting this browser. */
+{const G='https://nazihhamad.goatcounter.com/count';let last,ref=document.referrer;
+if(location.hash==='#skip-me')localStorage.setItem('skip','1');
+let off;try{off=localStorage.getItem('skip')}catch{}
+if(location.hostname==='nazihhamad.github.io'&&!off&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl){
+const hit=()=>{const v=V();if(document.visibilityState!=='visible'||v===last)return;last=v;
+const q=new URLSearchParams({p:v==='home'?'/':'/'+v,t:document.title,s:screen.width,b:navigator.webdriver?153:0,rnd:Math.random().toString(36).slice(2,7)});if(ref)q.set('r',ref);ref='';
+if(!navigator.sendBeacon?.(G+'?'+q))new Image().src=G+'?'+q};
+addEventListener('hashchange',()=>setTimeout(hit));document.addEventListener('visibilitychange',hit);setTimeout(hit)}}
+</script>
 </body></html>
